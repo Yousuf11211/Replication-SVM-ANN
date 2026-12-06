@@ -1,0 +1,372 @@
+{
+  "holdout_records": 22544,
+  "baseline": {
+    "records": 22544,
+    "accuracy": 0.7145581973030518,
+    "macro_precision": 0.5852827016290104,
+    "macro_recall": 0.4690865543359347,
+    "macro_f1": 0.470340810787644,
+    "weighted_f1": 0.670228557402352,
+    "per_class": {
+      "Normal": {
+        "precision": 0.6398248216430035,
+        "recall": 0.9327566676964267,
+        "f1": 0.7590078766549355,
+        "support": 9711
+      },
+      "DoS": {
+        "precision": 0.8606596181158277,
+        "recall": 0.7312952534191473,
+        "f1": 0.7907212758245741,
+        "support": 7458
+      },
+      "R2L": {
+        "precision": 0.11267605633802817,
+        "recall": 0.008714596949891068,
+        "f1": 0.016177957532861477,
+        "support": 2754
+      },
+      "U2R": {
+        "precision": 0.45454545454545453,
+        "recall": 0.025,
+        "f1": 0.04739336492890995,
+        "support": 200
+      },
+      "Probe": {
+        "precision": 0.8587075575027382,
+        "recall": 0.647666253614209,
+        "f1": 0.738403578996939,
+        "support": 2421
+      }
+    },
+    "confusion_matrix": {
+      "class_order": [
+        "Normal",
+        "DoS",
+        "R2L",
+        "U2R",
+        "Probe"
+      ],
+      "counts": [
+        [
+          9058,
+          474,
+          1,
+          2,
+          176
+        ],
+        [
+          1809,
+          5454,
+          117,
+          0,
+          78
+        ],
+        [
+          2725,
+          1,
+          24,
+          0,
+          4
+        ],
+        [
+          194,
+          0,
+          1,
+          5,
+          0
+        ],
+        [
+          371,
+          408,
+          70,
+          4,
+          1568
+        ]
+      ]
+    },
+    "prediction_counts": {
+      "Normal": 14157,
+      "DoS": 6337,
+      "R2L": 213,
+      "U2R": 11,
+      "Probe": 1826
+    },
+    "binary_gate": {
+      "attack_recall": 0.6026650042858256,
+      "false_positive_rate": 0.06724333230357327,
+      "false_negative_rate": 0.3973349957141744,
+      "forwarded_records": 8387,
+      "confusion_matrix": {
+        "TN": 9058,
+        "FP": 653,
+        "FN": 5099,
+        "TP": 7734
+      }
+    }
+  },
+  "xgboost": {
+    "records": 22544,
+    "accuracy": 0.7753726046841731,
+    "macro_precision": 0.8106180125127678,
+    "macro_recall": 0.5115639741150416,
+    "macro_f1": 0.5168751711402131,
+    "weighted_f1": 0.734366063322123,
+    "per_class": {
+      "Normal": {
+        "precision": 0.6841914430746918,
+        "recall": 0.9715786221810319,
+        "f1": 0.8029445555508277,
+        "support": 9711
+      },
+      "DoS": {
+        "precision": 0.9641489198713038,
+        "recall": 0.8437919013140253,
+        "f1": 0.8999642474079371,
+        "support": 7458
+      },
+      "R2L": {
+        "precision": 0.9668508287292817,
+        "recall": 0.0635439360929557,
+        "f1": 0.11925042589437819,
+        "support": 2754
+      },
+      "U2R": {
+        "precision": 0.6666666666666666,
+        "recall": 0.03,
+        "f1": 0.05741626794258373,
+        "support": 200
+      },
+      "Probe": {
+        "precision": 0.771232204221895,
+        "recall": 0.6489054109871953,
+        "f1": 0.7048003589053388,
+        "support": 2421
+      }
+    },
+    "confusion_matrix": {
+      "class_order": [
+        "Normal",
+        "DoS",
+        "R2L",
+        "U2R",
+        "Probe"
+      ],
+      "counts": [
+        [
+          9435,
+          68,
+          1,
+          1,
+          206
+        ],
+        [
+          912,
+          6293,
+          0,
+          0,
+          253
+        ],
+        [
+          2572,
+          0,
+          175,
+          2,
+          5
+        ],
+        [
+          187,
+          0,
+          5,
+          6,
+          2
+        ],
+        [
+          684,
+          166,
+          0,
+          0,
+          1571
+        ]
+      ]
+    },
+    "prediction_counts": {
+      "Normal": 13790,
+      "DoS": 6527,
+      "R2L": 181,
+      "U2R": 9,
+      "Probe": 2037
+    },
+    "binary_gate": {
+      "attack_recall": 0.6606405361178213,
+      "false_positive_rate": 0.02842137781896818,
+      "false_negative_rate": 0.33935946388217875,
+      "forwarded_records": 8754,
+      "confusion_matrix": {
+        "TN": 9435,
+        "FP": 276,
+        "FN": 4355,
+        "TP": 8478
+      }
+    }
+  },
+  "paired_comparison": {
+    "same_final_label": 20170,
+    "different_final_label": 2374,
+    "different_binary_decision": 2239,
+    "both_correct": 15866,
+    "only_svm_ann_correct": 243,
+    "only_xgboost_correct": 1614,
+    "both_incorrect": 4821,
+    "predicted_label_crosstab": {
+      "class_order": [
+        "Normal",
+        "DoS",
+        "R2L",
+        "U2R",
+        "Probe"
+      ],
+      "rows": "SVM\u2013ANN prediction",
+      "columns": "XGBoost\u2013XGBoost prediction",
+      "counts": [
+        [
+          12854,
+          877,
+          176,
+          6,
+          244
+        ],
+        [
+          653,
+          5640,
+          0,
+          0,
+          44
+        ],
+        [
+          127,
+          1,
+          5,
+          1,
+          79
+        ],
+        [
+          8,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          148,
+          9,
+          0,
+          0,
+          1669
+        ]
+      ]
+    }
+  },
+  "timing": {
+    "inference_scope": "Single encoded holdout batch including both stages and routing. Model loading, file I/O and preprocessing excluded.",
+    "warmup_runs": 1,
+    "timed_runs": 3,
+    "inference_statistic": "median wall-clock seconds",
+    "baseline": {
+      "stage1_fit_seconds": 1078.172,
+      "stage2_fit_seconds": 1.478,
+      "total_fit_seconds": 1079.65,
+      "fit_source": "Archived SVM and ANN training metadata",
+      "inference": {
+        "batch_seconds": 38.185430000012275,
+        "runs_seconds": [
+          38.27260940000997,
+          37.89388069999404,
+          38.185430000012275
+        ],
+        "records_per_second": 590.3822478885992
+      },
+      "inference_matches_archive": true
+    },
+    "xgboost": {
+      "stage1_fit_seconds": 0.9287368000077549,
+      "stage2_fit_seconds": 1.6275490999978501,
+      "total_fit_seconds": 2.556285900005605,
+      "inference": {
+        "batch_seconds": 0.021447999984957278,
+        "runs_seconds": [
+          0.021447999984957278,
+          0.02186280000023544,
+          0.021374099975218996
+        ],
+        "records_per_second": 1051100.3364328335
+      }
+    }
+  },
+  "validation": {
+    "baseline_rows_and_metrics_verified": true,
+    "xgboost_reloaded_model_inference": true,
+    "training_reload_checks": {
+      "binary": {
+        "exact_probability_match": true,
+        "training_rows_scored": 125973
+      },
+      "multiclass": {
+        "exact_probability_match": true,
+        "training_rows_scored": 58630
+      }
+    }
+  },
+  "artifacts": {
+    "raw_test": {
+      "path": "KDDTest+.txt",
+      "sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+    },
+    "encoded_test": {
+      "path": "data_processed/test.npz",
+      "sha256": "6e231d552e07e113ae15cfbdfbcad334826c11d3be72e60d545cecb30892e218"
+    },
+    "baseline_metrics": {
+      "path": "results/two_stage/metrics.json",
+      "sha256": "4e3b15606b52525ccc2045ae321f75befffd1dae1bebcb025eb37fae52671169"
+    },
+    "baseline_predictions": {
+      "path": "results/two_stage/predictions.csv",
+      "sha256": "ccf91553b9df46c9762ffd15b4e22d3d1d21790d05e859cdffcd47569b1154c5"
+    },
+    "baseline_confusion_matrix": {
+      "path": "results/two_stage/confusion_matrix.csv",
+      "sha256": "06292eca8631be99e00eafbfaec0d8ea5517610ceb0c9871c029c10ff941de51"
+    },
+    "xgboost_training_metadata": {
+      "path": "models/xgboost_comparison/training_metadata.json",
+      "sha256": "e1407d2b1257eb7c9b024c90e4ab12420c7ab4aadb0b2c64e7e3380cdf56fa1c"
+    },
+    "xgboost_models": {
+      "binary": {
+        "path": "models/xgboost_comparison/binary.ubj",
+        "sha256": "99f865784919b3cffbf99dec4a69c528a72efa9dddaf8be01285c533b062c39f"
+      },
+      "multiclass": {
+        "path": "models/xgboost_comparison/multiclass.ubj",
+        "sha256": "c5935ae5787052a89d0db7da37d2409992936fd5edd23452b657fbb968f39c07"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 24,
+    "packages": {
+      "xgboost-cpu": "3.4.1",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

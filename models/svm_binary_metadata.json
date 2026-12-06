@@ -1,0 +1,113 @@
+{
+  "training_status": "completed",
+  "algorithm": "sklearn.svm.SVC",
+  "solver": "scikit-learn bundled LIBSVM",
+  "kernel": "rbf",
+  "gamma": 0.0001,
+  "C": 1.0,
+  "C_assumption": "Implementation assumption. The paper discusses C but does not give a numeric experimental value.",
+  "training_records": 125973,
+  "input_features": 122,
+  "class_mapping": {
+    "Normal": 0,
+    "Attack": 1
+  },
+  "training_class_counts": {
+    "Normal": 67343,
+    "Attack": 58630
+  },
+  "training_array": {
+    "path": "data_processed/train.npz",
+    "sha256": "e26ad004161c43ce54b9b3b455ccf004fcb8cf7a8a0ddbcd1c7f9d2cf7e15501"
+  },
+  "preprocessing_artifacts": [
+    {
+      "path": "data_processed/preprocessor.joblib",
+      "sha256": "23ca482fe0a04e3ec63a394e56471539c0f6f4319e9332abc431625b60dce6d8"
+    },
+    {
+      "path": "preprocessing/feature_names.json",
+      "sha256": "2cc66458f8cb0bfa6aaf592cdfc681d7dd98bbea2fca1ece14f7ce15bc3a0fea"
+    },
+    {
+      "path": "preprocessing/schema.json",
+      "sha256": "4f8eddec23fb824db10f3482ade1650f696c2175d387decdbf668bfd5e9cdd62"
+    },
+    {
+      "path": "preprocessing/label_mappings.json",
+      "sha256": "2bfa7273367bdb0cecca00e8e21200a632dfeface986930cb569109212c0551a"
+    }
+  ],
+  "training_config": {
+    "algorithm": "sklearn.svm.SVC",
+    "svc_parameters": {
+      "kernel": "rbf",
+      "gamma": 0.0001,
+      "C": 1.0,
+      "cache_size": 2047,
+      "verbose": true,
+      "random_state": null
+    },
+    "expected_train_shape": [
+      125973,
+      122
+    ],
+    "expected_test_shape": [
+      22544,
+      122
+    ],
+    "smoke_test": {
+      "training_rows_per_class": 256,
+      "random_seed": 42
+    },
+    "paper": {
+      "reference": "https://www.atlantis-press.com/article/25868734.pdf",
+      "solver": "LIBSVM 3.20 through MATLAB",
+      "kernel_and_gamma": "Section 6.1",
+      "C": "Implementation assumption. The paper discusses C but does not give a numeric experimental value."
+    }
+  },
+  "resolved_svc_parameters": {
+    "C": 1.0,
+    "break_ties": false,
+    "cache_size": 2047,
+    "class_weight": null,
+    "coef0": 0.0,
+    "decision_function_shape": "ovr",
+    "degree": 3,
+    "gamma": 0.0001,
+    "kernel": "rbf",
+    "max_iter": -1,
+    "probability": "deprecated",
+    "random_state": null,
+    "shrinking": true,
+    "tol": 0.001,
+    "verbose": true
+  },
+  "probability_estimation": false,
+  "random_seed": {
+    "full_fit": null,
+    "smoke_test": 42
+  },
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.1",
+    "joblib": "1.6.0"
+  },
+  "python_version": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "fit_seconds": 1078.172,
+  "solver_iterations": [
+    13005
+  ],
+  "support_vectors_by_class": {
+    "Normal": 10066,
+    "Attack": 10062
+  },
+  "model": {
+    "path": "models/svm_binary.joblib",
+    "sha256": "5dd060242de8a6e14f426b277c49f0fbc2bad1649c6eff1fad7f15805d291050"
+  }
+}

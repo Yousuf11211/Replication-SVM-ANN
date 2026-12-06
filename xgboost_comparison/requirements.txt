@@ -1,0 +1,3 @@
+-r ../preprocessing/requirements.txt
+matplotlib==3.11.2
+xgboost-cpu==3.4.1

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDEs & Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Jupyter / Logs / Temp / OS
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Optional: uncomment below if you want a code-only repository and plan
+# to regenerate datasets, preprocessed arrays, or trained models locally.
+# (All current files in this folder are under 15 MB.)
+# KDDTrain+.txt
+# KDDTest+.txt
+# data_processed/*.npz
+# data_processed/*.joblib
+# experiments/*/data/*.npz
+# experiments/*/data/*.joblib
+# models/
+# experiments/*/models/
+# results/
+# experiments/*/results/

@@ -1,0 +1,760 @@
+{
+  "stage1_binary": {
+    "records": 22544,
+    "accuracy": 0.7448545067423705,
+    "attack_precision": 0.9221414093239537,
+    "attack_f1": 0.7289349670122526,
+    "attack_detection_rate": 0.6026650042858256,
+    "false_positive_rate": 0.06724333230357327,
+    "false_negative_rate": 0.3973349957141744,
+    "confusion_matrix": {
+      "TN": 9058,
+      "FP": 653,
+      "FN": 5099,
+      "TP": 7734
+    }
+  },
+  "standalone_ann_true_attacks": {
+    "records": 12833,
+    "accuracy": 0.7379412452271488,
+    "macro_precision": 0.5477219022139628,
+    "macro_recall": 0.5467455271937017,
+    "macro_f1": 0.5287785634882093,
+    "weighted_f1": 0.7325202007289698,
+    "per_class": {
+      "DoS": {
+        "precision": 0.8477570212225187,
+        "recall": 0.8944757307589166,
+        "f1": 0.8704899849938018,
+        "support": 7458
+      },
+      "R2L": {
+        "precision": 0.672514619883041,
+        "recall": 0.3758169934640523,
+        "f1": 0.48218029350104824,
+        "support": 2754
+      },
+      "U2R": {
+        "precision": 0.08436213991769548,
+        "recall": 0.205,
+        "f1": 0.119533527696793,
+        "support": 200
+      },
+      "Probe": {
+        "precision": 0.5862538278325962,
+        "recall": 0.7116893845518381,
+        "f1": 0.642910447761194,
+        "support": 2421
+      }
+    },
+    "confusion_matrix": {
+      "class_order": [
+        "DoS",
+        "R2L",
+        "U2R",
+        "Probe"
+      ],
+      "counts": [
+        [
+          6671,
+          367,
+          20,
+          400
+        ],
+        [
+          658,
+          1035,
+          367,
+          694
+        ],
+        [
+          0,
+          37,
+          41,
+          122
+        ],
+        [
+          540,
+          100,
+          58,
+          1723
+        ]
+      ]
+    }
+  },
+  "complete_two_stage": {
+    "records": 22544,
+    "accuracy": 0.7145581973030518,
+    "macro_precision": 0.5852827016290104,
+    "macro_recall": 0.4690865543359347,
+    "macro_f1": 0.470340810787644,
+    "weighted_f1": 0.670228557402352,
+    "per_class": {
+      "Normal": {
+        "precision": 0.6398248216430035,
+        "recall": 0.9327566676964267,
+        "f1": 0.7590078766549355,
+        "support": 9711
+      },
+      "DoS": {
+        "precision": 0.8606596181158277,
+        "recall": 0.7312952534191473,
+        "f1": 0.7907212758245741,
+        "support": 7458
+      },
+      "R2L": {
+        "precision": 0.11267605633802817,
+        "recall": 0.008714596949891068,
+        "f1": 0.016177957532861477,
+        "support": 2754
+      },
+      "U2R": {
+        "precision": 0.45454545454545453,
+        "recall": 0.025,
+        "f1": 0.04739336492890995,
+        "support": 200
+      },
+      "Probe": {
+        "precision": 0.8587075575027382,
+        "recall": 0.647666253614209,
+        "f1": 0.738403578996939,
+        "support": 2421
+      }
+    },
+    "confusion_matrix": {
+      "class_order": [
+        "Normal",
+        "DoS",
+        "R2L",
+        "U2R",
+        "Probe"
+      ],
+      "counts": [
+        [
+          9058,
+          474,
+          1,
+          2,
+          176
+        ],
+        [
+          1809,
+          5454,
+          117,
+          0,
+          78
+        ],
+        [
+          2725,
+          1,
+          24,
+          0,
+          4
+        ],
+        [
+          194,
+          0,
+          1,
+          5,
+          0
+        ],
+        [
+          371,
+          408,
+          70,
+          4,
+          1568
+        ]
+      ]
+    },
+    "binary_detection": {
+      "attack_detection_rate": 0.6026650042858256,
+      "false_positive_rate": 0.06724333230357327,
+      "false_negative_rate": 0.3973349957141744
+    }
+  },
+  "routing": {
+    "total_input_records": 22544,
+    "svm_predicted_normal": 14157,
+    "forwarded_to_ann": 8387,
+    "final_prediction_counts": {
+      "Normal": 14157,
+      "DoS": 6337,
+      "R2L": 213,
+      "U2R": 11,
+      "Probe": 1826
+    }
+  },
+  "gating_bound": {
+    "verified": true,
+    "stage1_binary_correct_records": 16792,
+    "end_to_end_correct_records": 16109,
+    "binary_correct_but_family_wrong": 683
+  },
+  "artifacts": {
+    "raw_test": {
+      "path": "KDDTest+.txt",
+      "sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+    },
+    "encoded_test": {
+      "path": "data_processed/test.npz",
+      "sha256": "6e231d552e07e113ae15cfbdfbcad334826c11d3be72e60d545cecb30892e218"
+    },
+    "svm": {
+      "path": "models/svm_binary.joblib",
+      "sha256": "5dd060242de8a6e14f426b277c49f0fbc2bad1649c6eff1fad7f15805d291050"
+    },
+    "svm_metadata": {
+      "path": "models/svm_binary_metadata.json",
+      "sha256": "c30234db72e9ae5adcff8d06754ca760af9f7f60f4bf7e900788bbda1e2ac22e"
+    },
+    "svm_training_data": {
+      "path": "data_processed/train.npz",
+      "sha256": "e26ad004161c43ce54b9b3b455ccf004fcb8cf7a8a0ddbcd1c7f9d2cf7e15501"
+    },
+    "ann": {
+      "path": "models/ann_multiclass.pth",
+      "sha256": "a89255a6245ddbf0958245ba5d2bcd08f6c19b50ad97a51a4905cb626106a81e"
+    },
+    "ann_metadata": {
+      "path": "models/ann_multiclass_metadata.json",
+      "sha256": "62233f04e71e5f26d8f9919d74873de088c954d13a0e1394794ea1e6bbd7fede"
+    },
+    "ann_training_data": {
+      "path": "data_processed/ann_train.npz",
+      "sha256": "0c0564dddc74c2367ae0a6c5868dfea95b481ff452b72fd9d68579612ba89b98"
+    },
+    "phase1": [
+      {
+        "path": "data_processed/preprocessor.joblib",
+        "sha256": "23ca482fe0a04e3ec63a394e56471539c0f6f4319e9332abc431625b60dce6d8"
+      },
+      {
+        "path": "preprocessing/feature_names.json",
+        "sha256": "2cc66458f8cb0bfa6aaf592cdfc681d7dd98bbea2fca1ece14f7ce15bc3a0fea"
+      },
+      {
+        "path": "preprocessing/schema.json",
+        "sha256": "4f8eddec23fb824db10f3482ade1650f696c2175d387decdbf668bfd5e9cdd62"
+      },
+      {
+        "path": "preprocessing/label_mappings.json",
+        "sha256": "2bfa7273367bdb0cecca00e8e21200a632dfeface986930cb569109212c0551a"
+      }
+    ]
+  },
+  "feature_mapping": {
+    "raw_input_order": [
+      "duration",
+      "protocol_type",
+      "service",
+      "flag",
+      "src_bytes",
+      "dst_bytes",
+      "land",
+      "wrong_fragment",
+      "urgent",
+      "hot",
+      "num_failed_logins",
+      "logged_in",
+      "num_compromised",
+      "root_shell",
+      "su_attempted",
+      "num_root",
+      "num_file_creations",
+      "num_shells",
+      "num_access_files",
+      "num_outbound_cmds",
+      "is_host_login",
+      "is_guest_login",
+      "count",
+      "srv_count",
+      "serror_rate",
+      "srv_serror_rate",
+      "rerror_rate",
+      "srv_rerror_rate",
+      "same_srv_rate",
+      "diff_srv_rate",
+      "srv_diff_host_rate",
+      "dst_host_count",
+      "dst_host_srv_count",
+      "dst_host_same_srv_rate",
+      "dst_host_diff_srv_rate",
+      "dst_host_same_src_port_rate",
+      "dst_host_srv_diff_host_rate",
+      "dst_host_serror_rate",
+      "dst_host_srv_serror_rate",
+      "dst_host_rerror_rate",
+      "dst_host_srv_rerror_rate"
+    ],
+    "encoded_column_order": [
+      "duration",
+      "src_bytes",
+      "dst_bytes",
+      "land",
+      "wrong_fragment",
+      "urgent",
+      "hot",
+      "num_failed_logins",
+      "logged_in",
+      "num_compromised",
+      "root_shell",
+      "su_attempted",
+      "num_root",
+      "num_file_creations",
+      "num_shells",
+      "num_access_files",
+      "num_outbound_cmds",
+      "is_host_login",
+      "is_guest_login",
+      "count",
+      "srv_count",
+      "serror_rate",
+      "srv_serror_rate",
+      "rerror_rate",
+      "srv_rerror_rate",
+      "same_srv_rate",
+      "diff_srv_rate",
+      "srv_diff_host_rate",
+      "dst_host_count",
+      "dst_host_srv_count",
+      "dst_host_same_srv_rate",
+      "dst_host_diff_srv_rate",
+      "dst_host_same_src_port_rate",
+      "dst_host_srv_diff_host_rate",
+      "dst_host_serror_rate",
+      "dst_host_srv_serror_rate",
+      "dst_host_rerror_rate",
+      "dst_host_srv_rerror_rate",
+      "protocol_type_icmp",
+      "protocol_type_tcp",
+      "protocol_type_udp",
+      "service_IRC",
+      "service_X11",
+      "service_Z39_50",
+      "service_aol",
+      "service_auth",
+      "service_bgp",
+      "service_courier",
+      "service_csnet_ns",
+      "service_ctf",
+      "service_daytime",
+      "service_discard",
+      "service_domain",
+      "service_domain_u",
+      "service_echo",
+      "service_eco_i",
+      "service_ecr_i",
+      "service_efs",
+      "service_exec",
+      "service_finger",
+      "service_ftp",
+      "service_ftp_data",
+      "service_gopher",
+      "service_harvest",
+      "service_hostnames",
+      "service_http",
+      "service_http_2784",
+      "service_http_443",
+      "service_http_8001",
+      "service_imap4",
+      "service_iso_tsap",
+      "service_klogin",
+      "service_kshell",
+      "service_ldap",
+      "service_link",
+      "service_login",
+      "service_mtp",
+      "service_name",
+      "service_netbios_dgm",
+      "service_netbios_ns",
+      "service_netbios_ssn",
+      "service_netstat",
+      "service_nnsp",
+      "service_nntp",
+      "service_ntp_u",
+      "service_other",
+      "service_pm_dump",
+      "service_pop_2",
+      "service_pop_3",
+      "service_printer",
+      "service_private",
+      "service_red_i",
+      "service_remote_job",
+      "service_rje",
+      "service_shell",
+      "service_smtp",
+      "service_sql_net",
+      "service_ssh",
+      "service_sunrpc",
+      "service_supdup",
+      "service_systat",
+      "service_telnet",
+      "service_tftp_u",
+      "service_tim_i",
+      "service_time",
+      "service_urh_i",
+      "service_urp_i",
+      "service_uucp",
+      "service_uucp_path",
+      "service_vmnet",
+      "service_whois",
+      "flag_OTH",
+      "flag_REJ",
+      "flag_RSTO",
+      "flag_RSTOS0",
+      "flag_RSTR",
+      "flag_S0",
+      "flag_S1",
+      "flag_S2",
+      "flag_S3",
+      "flag_SF",
+      "flag_SH"
+    ],
+    "encoded_columns_by_source_feature": {
+      "duration": [
+        "duration"
+      ],
+      "protocol_type": [
+        "protocol_type_icmp",
+        "protocol_type_tcp",
+        "protocol_type_udp"
+      ],
+      "service": [
+        "service_IRC",
+        "service_X11",
+        "service_Z39_50",
+        "service_aol",
+        "service_auth",
+        "service_bgp",
+        "service_courier",
+        "service_csnet_ns",
+        "service_ctf",
+        "service_daytime",
+        "service_discard",
+        "service_domain",
+        "service_domain_u",
+        "service_echo",
+        "service_eco_i",
+        "service_ecr_i",
+        "service_efs",
+        "service_exec",
+        "service_finger",
+        "service_ftp",
+        "service_ftp_data",
+        "service_gopher",
+        "service_harvest",
+        "service_hostnames",
+        "service_http",
+        "service_http_2784",
+        "service_http_443",
+        "service_http_8001",
+        "service_imap4",
+        "service_iso_tsap",
+        "service_klogin",
+        "service_kshell",
+        "service_ldap",
+        "service_link",
+        "service_login",
+        "service_mtp",
+        "service_name",
+        "service_netbios_dgm",
+        "service_netbios_ns",
+        "service_netbios_ssn",
+        "service_netstat",
+        "service_nnsp",
+        "service_nntp",
+        "service_ntp_u",
+        "service_other",
+        "service_pm_dump",
+        "service_pop_2",
+        "service_pop_3",
+        "service_printer",
+        "service_private",
+        "service_red_i",
+        "service_remote_job",
+        "service_rje",
+        "service_shell",
+        "service_smtp",
+        "service_sql_net",
+        "service_ssh",
+        "service_sunrpc",
+        "service_supdup",
+        "service_systat",
+        "service_telnet",
+        "service_tftp_u",
+        "service_tim_i",
+        "service_time",
+        "service_urh_i",
+        "service_urp_i",
+        "service_uucp",
+        "service_uucp_path",
+        "service_vmnet",
+        "service_whois"
+      ],
+      "flag": [
+        "flag_OTH",
+        "flag_REJ",
+        "flag_RSTO",
+        "flag_RSTOS0",
+        "flag_RSTR",
+        "flag_S0",
+        "flag_S1",
+        "flag_S2",
+        "flag_S3",
+        "flag_SF",
+        "flag_SH"
+      ],
+      "src_bytes": [
+        "src_bytes"
+      ],
+      "dst_bytes": [
+        "dst_bytes"
+      ],
+      "land": [
+        "land"
+      ],
+      "wrong_fragment": [
+        "wrong_fragment"
+      ],
+      "urgent": [
+        "urgent"
+      ],
+      "hot": [
+        "hot"
+      ],
+      "num_failed_logins": [
+        "num_failed_logins"
+      ],
+      "logged_in": [
+        "logged_in"
+      ],
+      "num_compromised": [
+        "num_compromised"
+      ],
+      "root_shell": [
+        "root_shell"
+      ],
+      "su_attempted": [
+        "su_attempted"
+      ],
+      "num_root": [
+        "num_root"
+      ],
+      "num_file_creations": [
+        "num_file_creations"
+      ],
+      "num_shells": [
+        "num_shells"
+      ],
+      "num_access_files": [
+        "num_access_files"
+      ],
+      "num_outbound_cmds": [
+        "num_outbound_cmds"
+      ],
+      "is_host_login": [
+        "is_host_login"
+      ],
+      "is_guest_login": [
+        "is_guest_login"
+      ],
+      "count": [
+        "count"
+      ],
+      "srv_count": [
+        "srv_count"
+      ],
+      "serror_rate": [
+        "serror_rate"
+      ],
+      "srv_serror_rate": [
+        "srv_serror_rate"
+      ],
+      "rerror_rate": [
+        "rerror_rate"
+      ],
+      "srv_rerror_rate": [
+        "srv_rerror_rate"
+      ],
+      "same_srv_rate": [
+        "same_srv_rate"
+      ],
+      "diff_srv_rate": [
+        "diff_srv_rate"
+      ],
+      "srv_diff_host_rate": [
+        "srv_diff_host_rate"
+      ],
+      "dst_host_count": [
+        "dst_host_count"
+      ],
+      "dst_host_srv_count": [
+        "dst_host_srv_count"
+      ],
+      "dst_host_same_srv_rate": [
+        "dst_host_same_srv_rate"
+      ],
+      "dst_host_diff_srv_rate": [
+        "dst_host_diff_srv_rate"
+      ],
+      "dst_host_same_src_port_rate": [
+        "dst_host_same_src_port_rate"
+      ],
+      "dst_host_srv_diff_host_rate": [
+        "dst_host_srv_diff_host_rate"
+      ],
+      "dst_host_serror_rate": [
+        "dst_host_serror_rate"
+      ],
+      "dst_host_srv_serror_rate": [
+        "dst_host_srv_serror_rate"
+      ],
+      "dst_host_rerror_rate": [
+        "dst_host_rerror_rate"
+      ],
+      "dst_host_srv_rerror_rate": [
+        "dst_host_srv_rerror_rate"
+      ]
+    }
+  },
+  "label_mapping": {
+    "normal_label": "normal",
+    "binary_codes": {
+      "Normal": 0,
+      "Attack": 1
+    },
+    "family_codes": {
+      "DoS": 0,
+      "R2L": 1,
+      "U2R": 2,
+      "Probe": 3
+    },
+    "normal_family_code": -1,
+    "attack_to_family": {
+      "apache2": "DoS",
+      "back": "DoS",
+      "buffer_overflow": "U2R",
+      "ftp_write": "R2L",
+      "guess_passwd": "R2L",
+      "httptunnel": "U2R",
+      "imap": "R2L",
+      "ipsweep": "Probe",
+      "land": "DoS",
+      "loadmodule": "U2R",
+      "mailbomb": "DoS",
+      "mscan": "Probe",
+      "multihop": "R2L",
+      "named": "R2L",
+      "neptune": "DoS",
+      "nmap": "Probe",
+      "perl": "U2R",
+      "phf": "R2L",
+      "pod": "DoS",
+      "portsweep": "Probe",
+      "processtable": "DoS",
+      "ps": "U2R",
+      "rootkit": "U2R",
+      "saint": "Probe",
+      "satan": "Probe",
+      "sendmail": "R2L",
+      "smurf": "DoS",
+      "snmpgetattack": "R2L",
+      "snmpguess": "R2L",
+      "spy": "R2L",
+      "sqlattack": "U2R",
+      "teardrop": "DoS",
+      "udpstorm": "DoS",
+      "warezclient": "R2L",
+      "warezmaster": "R2L",
+      "worm": "R2L",
+      "xlock": "R2L",
+      "xsnoop": "R2L",
+      "xterm": "U2R"
+    }
+  },
+  "model_configuration": {
+    "svm": {
+      "algorithm": "sklearn.svm.SVC",
+      "svc_parameters": {
+        "kernel": "rbf",
+        "gamma": 0.0001,
+        "C": 1.0,
+        "cache_size": 2047,
+        "verbose": true,
+        "random_state": null
+      },
+      "expected_train_shape": [
+        125973,
+        122
+      ],
+      "expected_test_shape": [
+        22544,
+        122
+      ],
+      "smoke_test": {
+        "training_rows_per_class": 256,
+        "random_seed": 42
+      },
+      "paper": {
+        "reference": "https://www.atlantis-press.com/article/25868734.pdf",
+        "solver": "LIBSVM 3.20 through MATLAB",
+        "kernel_and_gamma": "Section 6.1",
+        "C": "Implementation assumption. The paper discusses C but does not give a numeric experimental value."
+      }
+    },
+    "ann": {
+      "architecture": {
+        "input_features": 122,
+        "hidden_layers": [
+          {
+            "units": 35,
+            "activation": "tanh"
+          }
+        ],
+        "output_classes": 4
+      },
+      "initialization": {
+        "weights": "xavier_uniform",
+        "hidden_gain": 1.6666666666666667,
+        "output_gain": 1.0,
+        "bias_value": 0.0
+      },
+      "rprop": {
+        "lr": 0.01,
+        "etas": [
+          0.5,
+          1.2
+        ],
+        "step_sizes": [
+          1e-06,
+          50.0
+        ],
+        "foreach": false
+      },
+      "training": {
+        "epochs": 180,
+        "seed": 42,
+        "cpu_threads": 4,
+        "expected_records": 58630
+      }
+    }
+  },
+  "package_versions": {
+    "torch": "2.15.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "python_version": "3.12.10",
+  "replication_assumptions": [
+    "The original complete KDDTest+ partition is the common test set for Stage 1 and the cascade.",
+    "The saved Phase 1 encoder expands 41 input attributes to 122 ordered features.",
+    "Stage 1 is scikit-learn LIBSVM SVC with RBF, gamma 0.0001, and assumed C 1.0.",
+    "Stage 2 approximates the paper's hidden setting with one 35-unit tanh layer and uses PyTorch Rprop.",
+    "Standalone ANN metrics use the true attack rows, while cascade routing uses SVM decisions."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "validation_status": "passed",
+  "model": {
+    "path": "models/ann_multiclass.pth",
+    "sha256": "a89255a6245ddbf0958245ba5d2bcd08f6c19b50ad97a51a4905cb626106a81e"
+  },
+  "test_array": {
+    "path": "data_processed/test.npz",
+    "sha256": "6e231d552e07e113ae15cfbdfbcad334826c11d3be72e60d545cecb30892e218"
+  },
+  "raw_test_file": {
+    "path": "KDDTest+.txt",
+    "sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+  },
+  "selection": "Ground-truth Attack rows from the held-out test split",
+  "test_shape": [
+    12833,
+    122
+  ],
+  "class_mapping": {
+    "DoS": 0,
+    "R2L": 1,
+    "U2R": 2,
+    "Probe": 3
+  },
+  "prediction_counts": {
+    "DoS": 7869,
+    "R2L": 1539,
+    "U2R": 486,
+    "Probe": 2939
+  },
+  "accuracy": 0.7379412452271488,
+  "macro_f1": 0.5287785634882093,
+  "per_class": {
+    "DoS": {
+      "support": 7458,
+      "correct": 6671,
+      "recall": 0.8944757307589166,
+      "precision": 0.8477570212225187,
+      "f1": 0.8704899849938018
+    },
+    "R2L": {
+      "support": 2754,
+      "correct": 1035,
+      "recall": 0.3758169934640523,
+      "precision": 0.672514619883041,
+      "f1": 0.48218029350104824
+    },
+    "U2R": {
+      "support": 200,
+      "correct": 41,
+      "recall": 0.205,
+      "precision": 0.08436213991769548,
+      "f1": 0.119533527696793
+    },
+    "Probe": {
+      "support": 2421,
+      "correct": 1723,
+      "recall": 0.7116893845518381,
+      "precision": 0.5862538278325962,
+      "f1": 0.642910447761194
+    }
+  },
+  "confusion_matrix": {
+    "row_actual_and_column_predicted_order": [
+      "DoS",
+      "R2L",
+      "U2R",
+      "Probe"
+    ],
+    "counts": [
+      [
+        6671,
+        367,
+        20,
+        400
+      ],
+      [
+        658,
+        1035,
+        367,
+        694
+      ],
+      [
+        0,
+        37,
+        41,
+        122
+      ],
+      [
+        540,
+        100,
+        58,
+        1723
+      ]
+    ]
+  },
+  "verification": {
+    "checkpoint_and_preprocessor_reloaded": true,
+    "phase1_transform_matches_saved_test_array": true,
+    "prediction_codes_valid": true,
+    "encoded_order_checked": true,
+    "raw_prediction_parity_rows": 64,
+    "batch_size": 2048
+  },
+  "batch_prediction_seconds": 0.005
+}

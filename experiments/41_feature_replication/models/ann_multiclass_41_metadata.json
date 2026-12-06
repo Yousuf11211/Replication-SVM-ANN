@@ -1,0 +1,187 @@
+{
+  "training_status": "completed",
+  "configuration_source": {
+    "path": "models/ann_multiclass_metadata.json",
+    "sha256": "62233f04e71e5f26d8f9919d74873de088c954d13a0e1394794ea1e6bbd7fede"
+  },
+  "configuration": {
+    "architecture": {
+      "input_features": 41,
+      "hidden_layers": [
+        {
+          "units": 35,
+          "activation": "tanh"
+        }
+      ],
+      "output_classes": 4
+    },
+    "initialization": {
+      "weights": "xavier_uniform",
+      "hidden_gain": 1.6666666666666667,
+      "output_gain": 1.0,
+      "bias_value": 0.0
+    },
+    "rprop": {
+      "lr": 0.01,
+      "etas": [
+        0.5,
+        1.2
+      ],
+      "step_sizes": [
+        1e-06,
+        50.0
+      ],
+      "foreach": false
+    },
+    "training": {
+      "epochs": 180,
+      "seed": 42,
+      "cpu_threads": 4,
+      "expected_records": 58630
+    }
+  },
+  "training_records": 58630,
+  "training_class_counts": {
+    "DoS": 45927,
+    "R2L": 995,
+    "U2R": 52,
+    "Probe": 11656
+  },
+  "training_array": {
+    "path": "experiments/41_feature_replication/data/ann_train.npz",
+    "sha256": "38c7a56fc4ecf4d60bff0ccb76a0a6edbe517c988280d25e1633ca099aa9e52a"
+  },
+  "preprocessor": {
+    "path": "experiments/41_feature_replication/data/preprocessor_41.joblib",
+    "sha256": "4377c2edb6c0612edef1464b4d3d95dd94424cb6624765fbb9e04bfbe5ff1fad"
+  },
+  "feature_names": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "land",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "root_shell",
+    "su_attempted",
+    "num_root",
+    "num_file_creations",
+    "num_shells",
+    "num_access_files",
+    "num_outbound_cmds",
+    "is_host_login",
+    "is_guest_login",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate"
+  ],
+  "label_mappings": {
+    "normal_label": "normal",
+    "binary_codes": {
+      "Normal": 0,
+      "Attack": 1
+    },
+    "family_codes": {
+      "DoS": 0,
+      "R2L": 1,
+      "U2R": 2,
+      "Probe": 3
+    },
+    "normal_family_code": -1,
+    "attack_to_family": {
+      "apache2": "DoS",
+      "back": "DoS",
+      "buffer_overflow": "U2R",
+      "ftp_write": "R2L",
+      "guess_passwd": "R2L",
+      "httptunnel": "U2R",
+      "imap": "R2L",
+      "ipsweep": "Probe",
+      "land": "DoS",
+      "loadmodule": "U2R",
+      "mailbomb": "DoS",
+      "mscan": "Probe",
+      "multihop": "R2L",
+      "named": "R2L",
+      "neptune": "DoS",
+      "nmap": "Probe",
+      "perl": "U2R",
+      "phf": "R2L",
+      "pod": "DoS",
+      "portsweep": "Probe",
+      "processtable": "DoS",
+      "ps": "U2R",
+      "rootkit": "U2R",
+      "saint": "Probe",
+      "satan": "Probe",
+      "sendmail": "R2L",
+      "smurf": "DoS",
+      "snmpgetattack": "R2L",
+      "snmpguess": "R2L",
+      "spy": "R2L",
+      "sqlattack": "U2R",
+      "teardrop": "DoS",
+      "udpstorm": "DoS",
+      "warezclient": "R2L",
+      "warezmaster": "R2L",
+      "worm": "R2L",
+      "xlock": "R2L",
+      "xsnoop": "R2L",
+      "xterm": "U2R"
+    }
+  },
+  "epochs_completed": 180,
+  "optimizer": "torch.optim.Rprop",
+  "optimizer_updates_per_epoch": 1,
+  "loss": "unweighted torch.nn.CrossEntropyLoss",
+  "device": "cpu",
+  "dtype": "float32",
+  "deterministic_algorithms": true,
+  "checkpoint_format": "PyTorch state_dict",
+  "parameter_count": 1614,
+  "fit_seconds": 1.1378210999828298,
+  "initial_training_loss": 1.349877119064331,
+  "final_training_loss": 0.00020484159176703542,
+  "final_training_accuracy": 0.9999659061431885,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "torch": "2.15.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0"
+    }
+  },
+  "model": {
+    "path": "experiments/41_feature_replication/models/ann_multiclass_41.pth",
+    "sha256": "35e88da04b98247d99efac98cef2409e5622d515d44f00a194d5de15ead146c8"
+  }
+}

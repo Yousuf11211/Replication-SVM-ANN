@@ -1,0 +1,502 @@
+{
+  "test_records": 22544,
+  "attack_only_test_records": 12833,
+  "one_hot_122": {
+    "stage1_binary": {
+      "records": 22544,
+      "accuracy": 0.7448545067423705,
+      "attack_precision": 0.9221414093239537,
+      "attack_f1": 0.7289349670122526,
+      "attack_detection_rate": 0.6026650042858256,
+      "false_positive_rate": 0.06724333230357327,
+      "false_negative_rate": 0.3973349957141744,
+      "confusion_matrix": {
+        "TN": 9058,
+        "FP": 653,
+        "FN": 5099,
+        "TP": 7734
+      }
+    },
+    "standalone_ann_true_attacks": {
+      "records": 12833,
+      "accuracy": 0.7379412452271488,
+      "macro_precision": 0.5477219022139628,
+      "macro_recall": 0.5467455271937017,
+      "macro_f1": 0.5287785634882093,
+      "weighted_f1": 0.7325202007289698,
+      "per_class": {
+        "DoS": {
+          "precision": 0.8477570212225187,
+          "recall": 0.8944757307589166,
+          "f1": 0.8704899849938018,
+          "support": 7458
+        },
+        "R2L": {
+          "precision": 0.672514619883041,
+          "recall": 0.3758169934640523,
+          "f1": 0.48218029350104824,
+          "support": 2754
+        },
+        "U2R": {
+          "precision": 0.08436213991769548,
+          "recall": 0.205,
+          "f1": 0.119533527696793,
+          "support": 200
+        },
+        "Probe": {
+          "precision": 0.5862538278325962,
+          "recall": 0.7116893845518381,
+          "f1": 0.642910447761194,
+          "support": 2421
+        }
+      },
+      "confusion_matrix": {
+        "class_order": [
+          "DoS",
+          "R2L",
+          "U2R",
+          "Probe"
+        ],
+        "counts": [
+          [
+            6671,
+            367,
+            20,
+            400
+          ],
+          [
+            658,
+            1035,
+            367,
+            694
+          ],
+          [
+            0,
+            37,
+            41,
+            122
+          ],
+          [
+            540,
+            100,
+            58,
+            1723
+          ]
+        ]
+      }
+    },
+    "complete_two_stage": {
+      "records": 22544,
+      "accuracy": 0.7145581973030518,
+      "macro_precision": 0.5852827016290104,
+      "macro_recall": 0.4690865543359347,
+      "macro_f1": 0.470340810787644,
+      "weighted_f1": 0.670228557402352,
+      "per_class": {
+        "Normal": {
+          "precision": 0.6398248216430035,
+          "recall": 0.9327566676964267,
+          "f1": 0.7590078766549355,
+          "support": 9711
+        },
+        "DoS": {
+          "precision": 0.8606596181158277,
+          "recall": 0.7312952534191473,
+          "f1": 0.7907212758245741,
+          "support": 7458
+        },
+        "R2L": {
+          "precision": 0.11267605633802817,
+          "recall": 0.008714596949891068,
+          "f1": 0.016177957532861477,
+          "support": 2754
+        },
+        "U2R": {
+          "precision": 0.45454545454545453,
+          "recall": 0.025,
+          "f1": 0.04739336492890995,
+          "support": 200
+        },
+        "Probe": {
+          "precision": 0.8587075575027382,
+          "recall": 0.647666253614209,
+          "f1": 0.738403578996939,
+          "support": 2421
+        }
+      },
+      "confusion_matrix": {
+        "class_order": [
+          "Normal",
+          "DoS",
+          "R2L",
+          "U2R",
+          "Probe"
+        ],
+        "counts": [
+          [
+            9058,
+            474,
+            1,
+            2,
+            176
+          ],
+          [
+            1809,
+            5454,
+            117,
+            0,
+            78
+          ],
+          [
+            2725,
+            1,
+            24,
+            0,
+            4
+          ],
+          [
+            194,
+            0,
+            1,
+            5,
+            0
+          ],
+          [
+            371,
+            408,
+            70,
+            4,
+            1568
+          ]
+        ]
+      },
+      "binary_detection": {
+        "attack_detection_rate": 0.6026650042858256,
+        "false_positive_rate": 0.06724333230357327,
+        "false_negative_rate": 0.3973349957141744
+      }
+    },
+    "routing": {
+      "forwarded_to_ann": 8387,
+      "true_attacks_blocked_at_stage1": 5099,
+      "blocked_by_family": {
+        "DoS": 1809,
+        "R2L": 2725,
+        "U2R": 194,
+        "Probe": 371
+      },
+      "binary_correct_but_family_wrong": 683,
+      "final_prediction_counts": {
+        "Normal": 14157,
+        "DoS": 6337,
+        "R2L": 213,
+        "U2R": 11,
+        "Probe": 1826
+      }
+    },
+    "support_vectors_by_class": {
+      "Normal": 10066,
+      "Attack": 10062
+    },
+    "timing": {
+      "svm_fit_seconds": 1078.172,
+      "ann_fit_seconds": 1.478,
+      "total_fit_seconds": 1079.65,
+      "inference": {
+        "seconds": 39.90519410002162,
+        "samples_seconds": [
+          40.391485800006194,
+          39.895321099989815,
+          39.90519410002162
+        ]
+      }
+    }
+  },
+  "ordinal_41": {
+    "stage1_binary": {
+      "records": 22544,
+      "accuracy": 0.7597143364088006,
+      "attack_precision": 0.9727180010198878,
+      "attack_f1": 0.7380180877303284,
+      "attack_detection_rate": 0.5945608976856541,
+      "false_positive_rate": 0.022036865410359385,
+      "false_negative_rate": 0.4054391023143458,
+      "confusion_matrix": {
+        "TN": 9497,
+        "FP": 214,
+        "FN": 5203,
+        "TP": 7630
+      }
+    },
+    "standalone_ann_true_attacks": {
+      "records": 12833,
+      "accuracy": 0.7518117353697499,
+      "macro_precision": 0.5612722125842499,
+      "macro_recall": 0.5621555843781593,
+      "macro_f1": 0.5360642399962946,
+      "weighted_f1": 0.7404378999773022,
+      "per_class": {
+        "DoS": {
+          "precision": 0.8744466800804829,
+          "recall": 0.8740949316170555,
+          "f1": 0.8742707704687186,
+          "support": 7458
+        },
+        "R2L": {
+          "precision": 0.6993217784476262,
+          "recall": 0.3369644153957879,
+          "f1": 0.45479049252634157,
+          "support": 2754
+        },
+        "U2R": {
+          "precision": 0.09061488673139159,
+          "recall": 0.14,
+          "f1": 0.1100196463654224,
+          "support": 200
+        },
+        "Probe": {
+          "precision": 0.5807055050774986,
+          "recall": 0.8975629904997935,
+          "f1": 0.7051760506246958,
+          "support": 2421
+        }
+      },
+      "confusion_matrix": {
+        "class_order": [
+          "DoS",
+          "R2L",
+          "U2R",
+          "Probe"
+        ],
+        "counts": [
+          [
+            6519,
+            373,
+            1,
+            565
+          ],
+          [
+            688,
+            928,
+            280,
+            858
+          ],
+          [
+            1,
+            25,
+            28,
+            146
+          ],
+          [
+            247,
+            1,
+            0,
+            2173
+          ]
+        ]
+      }
+    },
+    "complete_two_stage": {
+      "records": 22544,
+      "accuracy": 0.7439673527324343,
+      "macro_precision": 0.6492705944890182,
+      "macro_recall": 0.4875071183306021,
+      "macro_f1": 0.48341538041498017,
+      "weighted_f1": 0.6962209355179664,
+      "per_class": {
+        "Normal": {
+          "precision": 0.6460544217687075,
+          "recall": 0.9779631345896406,
+          "f1": 0.7780918438408914,
+          "support": 9711
+        },
+        "DoS": {
+          "precision": 0.9560232717316907,
+          "recall": 0.7491284526682757,
+          "f1": 0.8400240565328522,
+          "support": 7458
+        },
+        "R2L": {
+          "precision": 0.5789473684210527,
+          "recall": 0.0039941902687000725,
+          "f1": 0.007933645870897944,
+          "support": 2754
+        },
+        "U2R": {
+          "precision": 0.21428571428571427,
+          "recall": 0.015,
+          "f1": 0.028037383177570093,
+          "support": 200
+        },
+        "Probe": {
+          "precision": 0.8510421962379258,
+          "recall": 0.6914498141263941,
+          "f1": 0.7629899726526892,
+          "support": 2421
+        }
+      },
+      "confusion_matrix": {
+        "class_order": [
+          "Normal",
+          "DoS",
+          "R2L",
+          "U2R",
+          "Probe"
+        ],
+        "counts": [
+          [
+            9497,
+            80,
+            1,
+            3,
+            130
+          ],
+          [
+            1761,
+            5587,
+            4,
+            0,
+            106
+          ],
+          [
+            2727,
+            4,
+            11,
+            8,
+            4
+          ],
+          [
+            141,
+            1,
+            2,
+            3,
+            53
+          ],
+          [
+            574,
+            172,
+            1,
+            0,
+            1674
+          ]
+        ]
+      }
+    },
+    "routing": {
+      "forwarded_to_ann": 7844,
+      "true_attacks_blocked_at_stage1": 5203,
+      "blocked_by_family": {
+        "DoS": 1761,
+        "R2L": 2727,
+        "U2R": 141,
+        "Probe": 574
+      },
+      "binary_correct_but_family_wrong": 355,
+      "final_prediction_counts": {
+        "Normal": 14700,
+        "DoS": 5844,
+        "R2L": 19,
+        "U2R": 14,
+        "Probe": 1967
+      }
+    },
+    "support_vectors_by_class": {
+      "Normal": 9692,
+      "Attack": 9692
+    },
+    "timing": {
+      "svm_fit_seconds": 474.9863086999976,
+      "ann_fit_seconds": 1.1378210999828298,
+      "total_fit_seconds": 476.12412979998044,
+      "inference": {
+        "seconds": 19.901730100013083,
+        "samples_seconds": [
+          19.901730100013083,
+          19.840565199992852,
+          19.973738200002117
+        ]
+      }
+    }
+  },
+  "paired_cascade": {
+    "both_correct": 15805,
+    "only_122_correct": 304,
+    "only_41_correct": 967,
+    "neither_correct": 5468,
+    "different_final_labels": 1428,
+    "different_binary_decisions": 1027
+  },
+  "timing_protocol": {
+    "warmup_passes": 1,
+    "timed_passes": 3,
+    "statistic": "median",
+    "scope": "Full encoded batch including binary prediction, routing, and ANN on forwarded rows",
+    "torch_threads": 4
+  },
+  "verification": {
+    "raw_and_saved_41_column_features_match": true,
+    "original_row_order_and_labels_match": true,
+    "both_new_models_loaded_from_disk": true,
+    "baseline_predictions_and_attack_only_scores_match_archive": true,
+    "timed_predictions_repeat_exactly": true
+  },
+  "artifacts": {
+    "raw": {
+      "train": {
+        "path": "KDDTrain+.txt",
+        "sha256": "0b732256db3e34094774988f8f902966db7fde73d4984c002d6726d201f2523c"
+      },
+      "test": {
+        "path": "KDDTest+.txt",
+        "sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+      }
+    },
+    "preprocessing_metadata": {
+      "path": "experiments/41_feature_replication/data/preprocessing_metadata.json",
+      "sha256": "abf8ebb6787e346ae890c8f8a7af8498d768344f0ce048dadf930f2007e1f9f8"
+    },
+    "preprocessing_validation": {
+      "path": "experiments/41_feature_replication/data/validation.json",
+      "sha256": "7cc9cf16f670b9acff5b099a96ac71925aa9d9a88bf7d4aa7cd219f854fbe298"
+    },
+    "baseline_metrics": {
+      "path": "results/two_stage/metrics.json",
+      "sha256": "4e3b15606b52525ccc2045ae321f75befffd1dae1bebcb025eb37fae52671169"
+    },
+    "baseline_predictions": {
+      "path": "results/two_stage/predictions.csv",
+      "sha256": "ccf91553b9df46c9762ffd15b4e22d3d1d21790d05e859cdffcd47569b1154c5"
+    },
+    "svm_41_model": {
+      "path": "experiments/41_feature_replication/models/svm_binary_41.joblib",
+      "sha256": "0d097df46f91dac8f947e6dda82e76d791809df60faee35eddb86b226b26eb7b"
+    },
+    "ann_41_model": {
+      "path": "experiments/41_feature_replication/models/ann_multiclass_41.pth",
+      "sha256": "35e88da04b98247d99efac98cef2409e5622d515d44f00a194d5de15ead146c8"
+    },
+    "svm_41_training": {
+      "path": "experiments/41_feature_replication/models/svm_binary_41_metadata.json",
+      "sha256": "87d8eb1e2cbe65fed7ae58902e15c58c894de52f7de440aeae064690ae7a0e13"
+    },
+    "ann_41_training": {
+      "path": "experiments/41_feature_replication/models/ann_multiclass_41_metadata.json",
+      "sha256": "8afbc187230365c5a1f2748e067c86b636ff64a4c79a55f3c949627d31dca57c"
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "torch": "2.15.0",
+      "matplotlib": "3.11.2"
+    }
+  }
+}

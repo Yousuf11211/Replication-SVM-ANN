@@ -1,0 +1,169 @@
+{
+  "training_status": "completed",
+  "configuration_source": {
+    "path": "models/svm_binary_metadata.json",
+    "sha256": "c30234db72e9ae5adcff8d06754ca760af9f7f60f4bf7e900788bbda1e2ac22e"
+  },
+  "svc_parameters": {
+    "kernel": "rbf",
+    "gamma": 0.0001,
+    "C": 1.0,
+    "cache_size": 2047,
+    "verbose": true,
+    "random_state": null
+  },
+  "resolved_svc_parameters": {
+    "C": 1.0,
+    "break_ties": false,
+    "cache_size": 2047,
+    "class_weight": null,
+    "coef0": 0.0,
+    "decision_function_shape": "ovr",
+    "degree": 3,
+    "gamma": 0.0001,
+    "kernel": "rbf",
+    "max_iter": -1,
+    "probability": "deprecated",
+    "random_state": null,
+    "shrinking": true,
+    "tol": 0.001,
+    "verbose": true
+  },
+  "training_records": 125973,
+  "training_class_counts": {
+    "Normal": 67343,
+    "Attack": 58630
+  },
+  "training_array": {
+    "path": "experiments/41_feature_replication/data/train.npz",
+    "sha256": "94579ac1e95f62fd0de080b5e0bbf99c017c81e02bdbcd5e1552df3c70c8df45"
+  },
+  "preprocessor": {
+    "path": "experiments/41_feature_replication/data/preprocessor_41.joblib",
+    "sha256": "4377c2edb6c0612edef1464b4d3d95dd94424cb6624765fbb9e04bfbe5ff1fad"
+  },
+  "feature_names": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "land",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "root_shell",
+    "su_attempted",
+    "num_root",
+    "num_file_creations",
+    "num_shells",
+    "num_access_files",
+    "num_outbound_cmds",
+    "is_host_login",
+    "is_guest_login",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate"
+  ],
+  "label_mappings": {
+    "normal_label": "normal",
+    "binary_codes": {
+      "Normal": 0,
+      "Attack": 1
+    },
+    "family_codes": {
+      "DoS": 0,
+      "R2L": 1,
+      "U2R": 2,
+      "Probe": 3
+    },
+    "normal_family_code": -1,
+    "attack_to_family": {
+      "apache2": "DoS",
+      "back": "DoS",
+      "buffer_overflow": "U2R",
+      "ftp_write": "R2L",
+      "guess_passwd": "R2L",
+      "httptunnel": "U2R",
+      "imap": "R2L",
+      "ipsweep": "Probe",
+      "land": "DoS",
+      "loadmodule": "U2R",
+      "mailbomb": "DoS",
+      "mscan": "Probe",
+      "multihop": "R2L",
+      "named": "R2L",
+      "neptune": "DoS",
+      "nmap": "Probe",
+      "perl": "U2R",
+      "phf": "R2L",
+      "pod": "DoS",
+      "portsweep": "Probe",
+      "processtable": "DoS",
+      "ps": "U2R",
+      "rootkit": "U2R",
+      "saint": "Probe",
+      "satan": "Probe",
+      "sendmail": "R2L",
+      "smurf": "DoS",
+      "snmpgetattack": "R2L",
+      "snmpguess": "R2L",
+      "spy": "R2L",
+      "sqlattack": "U2R",
+      "teardrop": "DoS",
+      "udpstorm": "DoS",
+      "warezclient": "R2L",
+      "warezmaster": "R2L",
+      "worm": "R2L",
+      "xlock": "R2L",
+      "xsnoop": "R2L",
+      "xterm": "U2R"
+    }
+  },
+  "fit_seconds": 474.9863086999976,
+  "support_vectors": 19384,
+  "support_vectors_by_class": {
+    "Normal": 9692,
+    "Attack": 9692
+  },
+  "solver_iterations": [
+    13887
+  ],
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0"
+    }
+  },
+  "model": {
+    "path": "experiments/41_feature_replication/models/svm_binary_41.joblib",
+    "sha256": "0d097df46f91dac8f947e6dda82e76d791809df60faee35eddb86b226b26eb7b"
+  }
+}

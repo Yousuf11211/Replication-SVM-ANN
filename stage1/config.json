@@ -1,0 +1,20 @@
+{
+  "algorithm": "sklearn.svm.SVC",
+  "svc_parameters": {
+    "kernel": "rbf",
+    "gamma": 0.0001,
+    "C": 1.0,
+    "cache_size": 2047,
+    "verbose": true,
+    "random_state": null
+  },
+  "expected_train_shape": [125973, 122],
+  "expected_test_shape": [22544, 122],
+  "smoke_test": {"training_rows_per_class": 256, "random_seed": 42},
+  "paper": {
+    "reference": "https://www.atlantis-press.com/article/25868734.pdf",
+    "solver": "LIBSVM 3.20 through MATLAB",
+    "kernel_and_gamma": "Section 6.1",
+    "C": "Implementation assumption. The paper discusses C but does not give a numeric experimental value."
+  }
+}

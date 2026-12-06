@@ -1,0 +1,293 @@
+{
+  "feature_names": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "land",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "root_shell",
+    "su_attempted",
+    "num_root",
+    "num_file_creations",
+    "num_shells",
+    "num_access_files",
+    "num_outbound_cmds",
+    "is_host_login",
+    "is_guest_login",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate"
+  ],
+  "label_mappings": {
+    "normal_label": "normal",
+    "binary_codes": {
+      "Normal": 0,
+      "Attack": 1
+    },
+    "family_codes": {
+      "DoS": 0,
+      "R2L": 1,
+      "U2R": 2,
+      "Probe": 3
+    },
+    "normal_family_code": -1,
+    "attack_to_family": {
+      "apache2": "DoS",
+      "back": "DoS",
+      "buffer_overflow": "U2R",
+      "ftp_write": "R2L",
+      "guess_passwd": "R2L",
+      "httptunnel": "U2R",
+      "imap": "R2L",
+      "ipsweep": "Probe",
+      "land": "DoS",
+      "loadmodule": "U2R",
+      "mailbomb": "DoS",
+      "mscan": "Probe",
+      "multihop": "R2L",
+      "named": "R2L",
+      "neptune": "DoS",
+      "nmap": "Probe",
+      "perl": "U2R",
+      "phf": "R2L",
+      "pod": "DoS",
+      "portsweep": "Probe",
+      "processtable": "DoS",
+      "ps": "U2R",
+      "rootkit": "U2R",
+      "saint": "Probe",
+      "satan": "Probe",
+      "sendmail": "R2L",
+      "smurf": "DoS",
+      "snmpgetattack": "R2L",
+      "snmpguess": "R2L",
+      "spy": "R2L",
+      "sqlattack": "U2R",
+      "teardrop": "DoS",
+      "udpstorm": "DoS",
+      "warezclient": "R2L",
+      "warezmaster": "R2L",
+      "worm": "R2L",
+      "xlock": "R2L",
+      "xsnoop": "R2L",
+      "xterm": "U2R"
+    }
+  },
+  "raw_sources": {
+    "train": {
+      "path": "KDDTrain+.txt",
+      "sha256": "0b732256db3e34094774988f8f902966db7fde73d4984c002d6726d201f2523c"
+    },
+    "test": {
+      "path": "KDDTest+.txt",
+      "sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+    }
+  },
+  "fit_partition": "train",
+  "fit_records": 125973,
+  "numeric_transform": "Median imputation and StandardScaler fitted on the training numerical features",
+  "categorical_transform": "Training-only OrdinalEncoder followed by a training-only StandardScaler on the codes",
+  "unknown_ordinal_code_before_standardization": -1,
+  "missing_category_token": "__MISSING__",
+  "categorical_columns": {
+    "protocol_type": {
+      "training_vocabulary_in_code_order": [
+        "icmp",
+        "tcp",
+        "udp"
+      ],
+      "test_unseen_counts": {},
+      "training_ordinal_mean": 1.0532018765926032,
+      "training_ordinal_scale": 0.4266178831780881,
+      "standardized_unknown_value": -4.812742169402944
+    },
+    "service": {
+      "training_vocabulary_in_code_order": [
+        "IRC",
+        "X11",
+        "Z39_50",
+        "aol",
+        "auth",
+        "bgp",
+        "courier",
+        "csnet_ns",
+        "ctf",
+        "daytime",
+        "discard",
+        "domain",
+        "domain_u",
+        "echo",
+        "eco_i",
+        "ecr_i",
+        "efs",
+        "exec",
+        "finger",
+        "ftp",
+        "ftp_data",
+        "gopher",
+        "harvest",
+        "hostnames",
+        "http",
+        "http_2784",
+        "http_443",
+        "http_8001",
+        "imap4",
+        "iso_tsap",
+        "klogin",
+        "kshell",
+        "ldap",
+        "link",
+        "login",
+        "mtp",
+        "name",
+        "netbios_dgm",
+        "netbios_ns",
+        "netbios_ssn",
+        "netstat",
+        "nnsp",
+        "nntp",
+        "ntp_u",
+        "other",
+        "pm_dump",
+        "pop_2",
+        "pop_3",
+        "printer",
+        "private",
+        "red_i",
+        "remote_job",
+        "rje",
+        "shell",
+        "smtp",
+        "sql_net",
+        "ssh",
+        "sunrpc",
+        "supdup",
+        "systat",
+        "telnet",
+        "tftp_u",
+        "tim_i",
+        "time",
+        "urh_i",
+        "urp_i",
+        "uucp",
+        "uucp_path",
+        "vmnet",
+        "whois"
+      ],
+      "test_unseen_counts": {},
+      "training_ordinal_mean": 31.22646916402721,
+      "training_ordinal_scale": 16.346405020788183,
+      "standardized_unknown_value": -1.9714713493911291
+    },
+    "flag": {
+      "training_vocabulary_in_code_order": [
+        "OTH",
+        "REJ",
+        "RSTO",
+        "RSTOS0",
+        "RSTR",
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "SF",
+        "SH"
+      ],
+      "test_unseen_counts": {},
+      "training_ordinal_mean": 6.97999571336715,
+      "training_ordinal_scale": 2.689354188866222,
+      "standardized_unknown_value": -2.9672535311279904
+    }
+  },
+  "splits": {
+    "train": {
+      "shape": [
+        125973,
+        41
+      ],
+      "dtype": "float64",
+      "binary_counts": {
+        "Normal": 67343,
+        "Attack": 58630
+      },
+      "family_counts": {
+        "DoS": 45927,
+        "R2L": 995,
+        "U2R": 52,
+        "Probe": 11656
+      }
+    },
+    "test": {
+      "shape": [
+        22544,
+        41
+      ],
+      "dtype": "float64",
+      "binary_counts": {
+        "Normal": 9711,
+        "Attack": 12833
+      },
+      "family_counts": {
+        "DoS": 7458,
+        "R2L": 2754,
+        "U2R": 200,
+        "Probe": 2421
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0"
+    }
+  },
+  "artifacts": {
+    "train": {
+      "path": "experiments/41_feature_replication/data/train.npz",
+      "sha256": "94579ac1e95f62fd0de080b5e0bbf99c017c81e02bdbcd5e1552df3c70c8df45"
+    },
+    "test": {
+      "path": "experiments/41_feature_replication/data/test.npz",
+      "sha256": "6e6a771c3e75757f3dca5a603a124831b0bcb4d913b62d97b1f1becce94edfbb"
+    },
+    "ann_train": {
+      "path": "experiments/41_feature_replication/data/ann_train.npz",
+      "sha256": "38c7a56fc4ecf4d60bff0ccb76a0a6edbe517c988280d25e1633ca099aa9e52a"
+    },
+    "preprocessor": {
+      "path": "experiments/41_feature_replication/data/preprocessor_41.joblib",
+      "sha256": "4377c2edb6c0612edef1464b4d3d95dd94424cb6624765fbb9e04bfbe5ff1fad"
+    }
+  }
+}

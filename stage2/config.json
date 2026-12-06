@@ -1,0 +1,25 @@
+{
+  "architecture": {
+    "input_features": 122,
+    "hidden_layers": [{"units": 35, "activation": "tanh"}],
+    "output_classes": 4
+  },
+  "initialization": {
+    "weights": "xavier_uniform",
+    "hidden_gain": 1.6666666666666667,
+    "output_gain": 1.0,
+    "bias_value": 0.0
+  },
+  "rprop": {
+    "lr": 0.01,
+    "etas": [0.5, 1.2],
+    "step_sizes": [0.000001, 50.0],
+    "foreach": false
+  },
+  "training": {
+    "epochs": 180,
+    "seed": 42,
+    "cpu_threads": 4,
+    "expected_records": 58630
+  }
+}

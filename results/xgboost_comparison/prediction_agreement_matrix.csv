@@ -1,0 +1,6 @@
+SVM–ANN predicted class,Normal,DoS,R2L,U2R,Probe
+Normal,12854,877,176,6,244
+DoS,653,5640,0,0,44
+R2L,127,1,5,1,79
+U2R,8,0,0,2,1
+Probe,148,9,0,0,1669

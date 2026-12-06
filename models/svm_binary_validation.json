@@ -1,0 +1,56 @@
+{
+  "validation_status": "passed",
+  "model": {
+    "path": "models/svm_binary.joblib",
+    "sha256": "5dd060242de8a6e14f426b277c49f0fbc2bad1649c6eff1fad7f15805d291050"
+  },
+  "test_array": {
+    "path": "data_processed/test.npz",
+    "sha256": "6e231d552e07e113ae15cfbdfbcad334826c11d3be72e60d545cecb30892e218"
+  },
+  "raw_test_file": {
+    "path": "KDDTest+.txt",
+    "sha256": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+  },
+  "test_shape": [
+    22544,
+    122
+  ],
+  "class_mapping": {
+    "Normal": 0,
+    "Attack": 1
+  },
+  "actual_counts": {
+    "Normal": 9711,
+    "Attack": 12833
+  },
+  "prediction_counts": {
+    "Normal": 14157,
+    "Attack": 8387
+  },
+  "confusion_matrix": {
+    "TN": 9058,
+    "FP": 653,
+    "FN": 5099,
+    "TP": 7734
+  },
+  "metrics": {
+    "accuracy": 0.7448545067423705,
+    "balanced_accuracy": 0.7677108359911262,
+    "attack_precision": 0.9221414093239537,
+    "attack_recall": 0.6026650042858256,
+    "attack_f1": 0.7289349670122526,
+    "false_positive_rate": 0.06724333230357327,
+    "false_negative_rate": 0.3973349957141744
+  },
+  "checks": {
+    "model_and_preprocessor_reload": true,
+    "recorded_svc_parameters": true,
+    "expected_feature_order": true,
+    "raw_transform_matches_saved_test_array": true,
+    "binary_predictions_only": true,
+    "batch_prediction_size": 2048,
+    "raw_prediction_parity_rows": 64
+  },
+  "batch_prediction_seconds": 42.301
+}

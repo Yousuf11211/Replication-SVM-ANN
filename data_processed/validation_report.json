@@ -1,0 +1,159 @@
+{
+  "encoded_feature_count": 122,
+  "source_numeric_feature_count": 38,
+  "training_category_counts": {
+    "protocol_type": 3,
+    "service": 70,
+    "flag": 11
+  },
+  "test_only_attack_types": {
+    "apache2": {
+      "family": "DoS",
+      "test_rows": 737
+    },
+    "httptunnel": {
+      "family": "U2R",
+      "test_rows": 133
+    },
+    "mailbomb": {
+      "family": "DoS",
+      "test_rows": 293
+    },
+    "mscan": {
+      "family": "Probe",
+      "test_rows": 996
+    },
+    "named": {
+      "family": "R2L",
+      "test_rows": 17
+    },
+    "processtable": {
+      "family": "DoS",
+      "test_rows": 685
+    },
+    "ps": {
+      "family": "U2R",
+      "test_rows": 15
+    },
+    "saint": {
+      "family": "Probe",
+      "test_rows": 319
+    },
+    "sendmail": {
+      "family": "R2L",
+      "test_rows": 14
+    },
+    "snmpgetattack": {
+      "family": "R2L",
+      "test_rows": 178
+    },
+    "snmpguess": {
+      "family": "R2L",
+      "test_rows": 331
+    },
+    "sqlattack": {
+      "family": "U2R",
+      "test_rows": 2
+    },
+    "udpstorm": {
+      "family": "DoS",
+      "test_rows": 2
+    },
+    "worm": {
+      "family": "R2L",
+      "test_rows": 2
+    },
+    "xlock": {
+      "family": "R2L",
+      "test_rows": 9
+    },
+    "xsnoop": {
+      "family": "R2L",
+      "test_rows": 4
+    },
+    "xterm": {
+      "family": "U2R",
+      "test_rows": 13
+    }
+  },
+  "train": {
+    "raw_shape": [
+      125973,
+      43
+    ],
+    "source_feature_shape": [
+      125973,
+      41
+    ],
+    "encoded_shape": [
+      125973,
+      122
+    ],
+    "binary_distribution": {
+      "Normal": 67343,
+      "Attack": 58630
+    },
+    "attack_family_distribution": {
+      "DoS": 45927,
+      "R2L": 995,
+      "U2R": 52,
+      "Probe": 11656
+    },
+    "missing_values": {
+      "total": 0,
+      "by_column": {}
+    },
+    "unknown_categorical_values": {
+      "protocol_type": {},
+      "service": {},
+      "flag": {}
+    },
+    "unmapped_attack_labels": {}
+  },
+  "ann_train": {
+    "encoded_shape": [
+      58630,
+      122
+    ],
+    "attack_family_distribution": {
+      "DoS": 45927,
+      "R2L": 995,
+      "U2R": 52,
+      "Probe": 11656
+    }
+  },
+  "test": {
+    "raw_shape": [
+      22544,
+      43
+    ],
+    "source_feature_shape": [
+      22544,
+      41
+    ],
+    "encoded_shape": [
+      22544,
+      122
+    ],
+    "binary_distribution": {
+      "Normal": 9711,
+      "Attack": 12833
+    },
+    "attack_family_distribution": {
+      "DoS": 7458,
+      "R2L": 2754,
+      "U2R": 200,
+      "Probe": 2421
+    },
+    "missing_values": {
+      "total": 0,
+      "by_column": {}
+    },
+    "unknown_categorical_values": {
+      "protocol_type": {},
+      "service": {},
+      "flag": {}
+    },
+    "unmapped_attack_labels": {}
+  }
+}
