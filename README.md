@@ -1,4 +1,4 @@
-# 🧠 Replication-SVM-ANN — Two-Stage Intrusion Detection
+#  Replication-SVM-ANN — Two-Stage Intrusion Detection
 
 > **A replication study on the NSL-KDD benchmark**
 >
@@ -11,7 +11,7 @@
 
 ---
 
-## 📖 Table of Contents
+##  Table of Contents
 
 - [Overview](#-overview)
 - [Features](#-features)
@@ -33,7 +33,7 @@
 
 ---
 
-## 🎯 Overview
+##  Overview
 
 This project implements the two-stage intrusion detector described by Hussain, Lalmuanawma, and Chhakchhuak. A binary classifier decides whether a connection is normal or suspicious. A second model assigns a family to each connection the first stage flags. The repository includes the raw NSL-KDD partitions, fitted preprocessors, trained models, and row-level predictions. [Replication notes](two_stage/README.md)
 
@@ -41,7 +41,7 @@ Start with the four-way report to compare the completed runs. To score new recor
 
 ---
 
-## ✨ Features
+##  Features
 
 - **Training-only preprocessing** fits numeric imputation, scaling, and categorical vocabularies on the training split.
 - **Two feature representations** expose the same 41 source attributes as either 122 one-hot and numeric columns or 41 ordinal and numeric columns.
@@ -50,7 +50,7 @@ Start with the four-way report to compare the completed runs. To score new recor
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```text
 41 raw NSL-KDD attributes
@@ -67,7 +67,7 @@ Both stages share the fitted representation. The predictor places family labels 
 
 ---
 
-## 🧪 Models and Data
+##  Models and Data
 
 | Component | Implementation |
 | --- | --- |
@@ -81,7 +81,7 @@ The paper describes sampled subsets and 41 model inputs. The baseline here uses 
 
 ---
 
-## 🚀 Installation
+##  Installation
 
 1. **Clone the repository.** The saved tables, reports, and plots can be read immediately.
 
@@ -107,7 +107,7 @@ The paper describes sampled subsets and 41 model inputs. The baseline here uses 
 
 ---
 
-## 🔧 Essential Commands
+##  Essential Commands
 
 | Task | Command from the repository root |
 | --- | --- |
@@ -131,7 +131,7 @@ python -m two_stage.evaluate
 
 ---
 
-## 💻 Usage
+##  Usage
 
 **Score raw traffic.** The CLI reads comma- or tab-separated rows. Headered inputs use the 41 names in the raw schema and can reorder columns. Headerless inputs must follow the original NSL-KDD field order and may include trailing label and difficulty fields. The CSV output contains the binary decision and final label for each row. [Raw schema](preprocessing/schema.json) · [Predictor guide](two_stage/README.md)
 
@@ -139,7 +139,7 @@ python -m two_stage.evaluate
 
 ---
 
-## 📊 Evaluation Results
+##  Evaluation Results
 
 All four rows summarize the same 22,544 held-out connections. Accuracy and macro F1 use the final five labels. Attack recall measures the share of true attacks forwarded by the binary gate. [Saved comparison](experiments/41_feature_xgboost/results/summary.csv)
 
@@ -154,7 +154,7 @@ With ordinal inputs, SVM–ANN five-class accuracy increased while attack recall
 
 ---
 
-## 🔧 Troubleshooting
+##  Troubleshooting
 
 | Symptom | What to check |
 | --- | --- |
@@ -166,7 +166,7 @@ See the recorded identities and the list of encoded names when diagnosing a load
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 | Component | Tools |
 | --- | --- |
@@ -176,37 +176,37 @@ See the recorded identities and the list of encoded names when diagnosing a load
 
 ---
 
-## 📚 Educational Value
+##  Educational Value
 
 The study lets readers distinguish binary detection from attack-family classification, audit a train-only transform, and examine how a change in representation affects per-class recall. Each result is tied to the NSL-KDD holdout and the documented replication choices.
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 For a model or preprocessing change, record the fitted schema, hyperparameters, package versions, and training partitions. Preserve row alignment in paired predictions and include gate metrics alongside the final five-class results. Run the cascade unit tests before submitting a change.
 
 ---
 
-## 📄 License
+##  License
 
 The repository has no top-level license file. Confirm reuse terms for the code and NSL-KDD data separately.
 
 ---
 
-## ⚠️ Disclaimer
+##  Disclaimer
 
 The reported percentages describe the supplied NSL-KDD test partition. Assessing detection quality on current network traffic requires a separate evaluation.
 
 ---
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 The detector design follows Hussain, Lalmuanawma, and Chhakchhuak (2016). The preprocessing guide records the NSL-KDD source, the attack-family mapping references, and the implementation choices used here. [Study references](preprocessing/README.md)
 
 ---
 
-## 📞 Contact and Support
+##  Contact and Support
 
 For a reproduction question, include the model pair, encoding, failing command, and the relevant metadata file. [Email the maintainer](mailto:yousuffuddin2003@gmail.com)
 
